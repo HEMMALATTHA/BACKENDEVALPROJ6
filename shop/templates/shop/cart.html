@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart - E-Commerce Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Your Cart</h2>
+    {% if order %}
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.orderitem_set.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>₹{{ item.product.price|floatformat:2|add:"0"|floatformat:2|floatformat:2 }}</td>
+                <td><a href="{% url 'add_to_cart' item.product.pk %}" class="btn btn-sm btn-success">+</a>
+                    <a href="{% url 'remove_from_cart' item.product.pk %}" class="btn btn-sm btn-danger">-</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h4>Total: ₹{{ order.total_amount }}</h4>
+    <a href="{% url 'checkout' %}" class="btn btn-primary mt-2">Checkout</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+</body>
+</html>
